@@ -1,0 +1,37 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Name="WidgetWindow" Title="Nova Desk Widget" Width="340" Height="224" WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" Background="Transparent" ShowInTaskbar="False" Topmost="True" WindowStartupLocation="Manual"
+        FontFamily="Segoe UI" Foreground="#FFE8E9EC">
+  <Window.Resources>
+    <SolidColorBrush x:Key="ShellBrush" Color="#C8111316"/><SolidColorBrush x:Key="AccentBrush" Color="#FF9CB9DC"/>
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#FFE8E9EC"/><SolidColorBrush x:Key="SecondaryTextBrush" Color="#FFB9BDC4"/>
+    <SolidColorBrush x:Key="RaisedBrush" Color="#D522252A"/><SolidColorBrush x:Key="HairlineBrush" Color="#17FFFFFF"/>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/><Setter Property="Background" Value="{DynamicResource RaisedBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource HairlineBrush}"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="10,7"/><Setter Property="FontSize" Value="12"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#FF292C31"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.78"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Border Background="{DynamicResource ShellBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1" CornerRadius="16" Padding="16">
+    <Grid ClipToBounds="True">
+      <Canvas x:Name="WidgetStars" IsHitTestVisible="False"/>
+      <Grid Margin="4">
+        <Grid.RowDefinitions><RowDefinition Height="32"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid x:Name="WidgetDragRegion" Grid.Row="0" Background="#01000000">
+          <TextBlock Text="Nova Desk" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center"/>
+          <Button x:Name="WidgetClose" Content="×" Width="30" Height="28" Padding="0" HorizontalAlignment="Right"/>
+        </Grid>
+        <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="0,8">
+          <TextBlock x:Name="WidgetClock" Text="--:--" FontFamily="Consolas" FontSize="36" Foreground="{DynamicResource PrimaryTextBrush}"/>
+          <TextBlock x:Name="WidgetDate" Text="" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" Margin="1,4,0,0"/>
+        </StackPanel>
+        <UniformGrid x:Name="WidgetLinks" Grid.Row="2" Columns="3" Margin="0,8,0,0">
+          <Button x:Name="WidgetNotes" Content="Notepad" Margin="2"/>
+          <Button x:Name="WidgetCalc" Content="Calculator" Margin="2"/>
+          <Button x:Name="WidgetOpen" Content="Open Nova" Margin="2"/>
+        </UniformGrid>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

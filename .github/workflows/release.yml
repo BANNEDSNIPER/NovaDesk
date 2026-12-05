@@ -1,0 +1,39 @@
+name: Build and publish Nova Desk release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Confirm tag matches app version
+        shell: pwsh
+        run: |
+          $source = Get-Content NovaDeskApp.cs -Raw
+          if ($source -notmatch 'AppVersion = "([0-9]+\.[0-9]+\.[0-9]+)"') { throw "AppVersion was not found." }
+          $appVersion = $Matches[1]
+          $tagVersion = $env:GITHUB_REF_NAME.TrimStart('v')
+          if ($tagVersion -ne $appVersion) { throw "Tag v$tagVersion does not match AppVersion $appVersion." }
+
+      - name: Build app and installer
+        shell: cmd
+        run: |
+          call "Build Nova Desk.cmd"
+          if errorlevel 1 exit /b 1
+          call "Build Nova Desk Installer.cmd"
+          if errorlevel 1 exit /b 1
+
+      - name: Publish release installer
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME ../NovaDesk-Setup.exe --title $env:GITHUB_REF_NAME --generate-notes

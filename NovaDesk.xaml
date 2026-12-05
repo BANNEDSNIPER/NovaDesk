@@ -1,0 +1,232 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Name="MainWindow" Title="Nova Desk" Width="1040" Height="720" MinWidth="920" MinHeight="640"
+        WindowStyle="None" ResizeMode="CanResizeWithGrip" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="True" Topmost="True" WindowStartupLocation="CenterScreen" UseLayoutRounding="True"
+        FontFamily="Segoe UI" Foreground="#FFE8E9EC">
+  <Window.Resources>
+    <SolidColorBrush x:Key="ShellBrush" Color="#C8111316"/>
+    <SolidColorBrush x:Key="SidebarBrush" Color="#B8111316"/>
+    <SolidColorBrush x:Key="PanelBrush" Color="#D6191B1F"/>
+    <SolidColorBrush x:Key="RaisedBrush" Color="#E522252A"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#FF9CB9DC"/>
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#FFE8E9EC"/>
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#FFB9BDC4"/>
+    <SolidColorBrush x:Key="MutedBrush" Color="#FF8C929B"/>
+    <SolidColorBrush x:Key="HairlineBrush" Color="#17FFFFFF"/>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource RaisedBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource HairlineBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="12,8"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="buttonBorder" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="8" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="buttonBorder" Property="Background" Value="#FF292C31"/><Setter TargetName="buttonBorder" Property="BorderBrush" Value="#3CFFFFFF"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="buttonBorder" Property="Background" Value="#FF30343A"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="buttonBorder" Property="Opacity" Value="0.45"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="PrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Foreground" Value="#FF111316"/>
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource RaisedBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource HairlineBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="12,9"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="CaretBrush" Value="{DynamicResource AccentBrush}"/>
+    </Style>
+    <Style TargetType="ComboBox"><Setter Property="Foreground" Value="#FF17191C"/><Setter Property="Padding" Value="8,6"/><Setter Property="FontSize" Value="13"/></Style>
+    <Style TargetType="CheckBox"><Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/><Setter Property="FontSize" Value="13"/><Setter Property="Margin" Value="0,4,0,4"/></Style>
+    <Style TargetType="ListBox">
+      <Setter Property="Background" Value="{DynamicResource RaisedBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource HairlineBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+      <Setter Property="Padding" Value="6"/>
+    </Style>
+  </Window.Resources>
+  <Border x:Name="Shell" Background="{DynamicResource ShellBrush}" BorderBrush="{DynamicResource HairlineBrush}"
+          BorderThickness="1" CornerRadius="18" Padding="8">
+    <Grid ClipToBounds="True">
+      <Canvas x:Name="StarCanvas" IsHitTestVisible="False"/>
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="52"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <Grid x:Name="DragRegion" Grid.Row="0" Background="#01000000">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="248"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+            <TextBlock Text="Nova Desk" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0">
+            <Button x:Name="MinimizeButton" Content="—" Width="36" Height="32" Padding="0" Margin="0,0,4,0" ToolTip="Minimize"/>
+            <Button x:Name="CloseButton" Content="×" Width="36" Height="32" Padding="0" Background="#FF292B2F" ToolTip="Close"/>
+          </StackPanel>
+        </Grid>
+        <Grid Grid.Row="1">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="248"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="0,0,1,0" CornerRadius="0,0,0,10" Padding="12,12,12,16">
+            <Grid>
+              <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+              <StackPanel Grid.Row="0">
+                <Button x:Name="HomeNav" Content="Home" HorizontalContentAlignment="Left" Height="36" Margin="0,0,0,4" Background="Transparent" BorderBrush="Transparent"/>
+                <Button x:Name="LaunchNav" Content="Apps" HorizontalContentAlignment="Left" Height="36" Margin="0,0,0,4" Background="Transparent" BorderBrush="Transparent"/>
+                <Button x:Name="ClipboardNav" Content="Clipboard" HorizontalContentAlignment="Left" Height="36" Margin="0,0,0,4" Background="Transparent" BorderBrush="Transparent"/>
+                <Button x:Name="ConvertNav" Content="Images" HorizontalContentAlignment="Left" Height="36" Margin="0,0,0,4" Background="Transparent" BorderBrush="Transparent"/>
+                <Button x:Name="SettingsNav" Content="Settings" HorizontalContentAlignment="Left" Height="36" Margin="0,0,0,4" Background="Transparent" BorderBrush="Transparent"/>
+                <Button x:Name="CommandsNav" Content="Commands" HorizontalContentAlignment="Left" Height="36" Margin="0,0,0,4" Background="Transparent" BorderBrush="Transparent"/>
+              </StackPanel>
+              <StackPanel Grid.Row="1">
+                <Border Height="1" Background="{DynamicResource HairlineBrush}" Margin="4,0,4,12"/>
+                <Button x:Name="JarvisButton" Content="Start Jarvis" HorizontalContentAlignment="Left" Margin="0,0,0,8" ToolTip="Find and run Jarvis on this PC"/>
+                <Button x:Name="WidgetButton" Content="Show desktop widget" HorizontalContentAlignment="Left" Margin="0,0,0,8"/>
+                <TextBlock Text="Time · quick links" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="12,0,0,0"/>
+              </StackPanel>
+            </Grid>
+          </Border>
+          <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="24,20,24,20">
+            <Grid>
+              <StackPanel x:Name="HomePage">
+                <TextBlock Text="Home" FontSize="30" FontWeight="Normal" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Text="Time and quick access" FontSize="14" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,4,0,20"/>
+                <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1" CornerRadius="16" Padding="24" Margin="0,0,0,16">
+                  <Grid Height="176" ClipToBounds="True">
+                    <Canvas x:Name="ClockStars" IsHitTestVisible="False"/>
+                    <StackPanel VerticalAlignment="Center" Margin="4,0">
+                      <TextBlock Text="Local time" FontSize="13" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                      <TextBlock x:Name="ClockText" Text="--:--:--" FontFamily="Consolas" FontSize="54" FontWeight="Normal" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,8,0,0"/>
+                      <TextBlock x:Name="DateText" Text="" FontSize="14" Foreground="{DynamicResource SecondaryTextBrush}" Margin="2,4,0,0"/>
+                    </StackPanel>
+                  </Grid>
+                </Border>
+                <Grid Margin="0,0,0,16">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="0.8*"/></Grid.ColumnDefinitions>
+                  <Border Grid.Column="0" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1" CornerRadius="16" Padding="20" Margin="0,0,8,0">
+                    <Button x:Name="DiscordButton" Content="Discord" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24,12" ToolTip="Open Discord"/>
+                  </Border>
+                  <Border Grid.Column="1" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1" CornerRadius="16" Padding="20" Margin="8,0,0,0">
+                    <StackPanel VerticalAlignment="Center"><TextBlock Text="Desktop widget" FontSize="14" Foreground="{DynamicResource SecondaryTextBrush}"/><TextBlock Text="Time, date and launch buttons" FontSize="13" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,8,0,0"/></StackPanel>
+                  </Border>
+                </Grid>
+                <TextBlock Text="Quick launch" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,4,0,8"/>
+                <UniformGrid Columns="3" Margin="0,0,0,8">
+                  <Button x:Name="NotepadButton" Content="Notepad" Height="44" Margin="2"/>
+                  <Button x:Name="CalculatorButton" Content="Calculator" Height="44" Margin="2"/>
+                  <Button x:Name="ExplorerButton" Content="File Explorer" Height="44" Margin="2"/>
+                </UniformGrid>
+                <TextBlock x:Name="StatusText" Text="Ready" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="2,8,0,0"/>
+              </StackPanel>
+              <StackPanel x:Name="LaunchPage" Visibility="Collapsed">
+                <TextBlock Text="Apps" FontSize="30" FontWeight="Normal" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Text="Search and open installed apps" FontSize="14" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,4,0,20"/>
+                <TextBox x:Name="LauncherSearch" ToolTip="Search installed apps" Margin="0,0,0,12"/>
+                <WrapPanel x:Name="LauncherResults"/>
+              </StackPanel>
+              <StackPanel x:Name="ClipboardPage" Visibility="Collapsed">
+                <TextBlock Text="Clipboard" FontSize="30" FontWeight="Normal" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Text="Recent text copied during this session" FontSize="14" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,4,0,20"/>
+                <ListBox x:Name="ClipboardList" Height="400" Margin="0,0,0,12">
+                  <ListBox.ItemTemplate><DataTemplate><Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,2"><TextBlock Text="{Binding Preview}" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource PrimaryTextBrush}" MaxHeight="56"/></Border></DataTemplate></ListBox.ItemTemplate>
+                </ListBox>
+                <StackPanel Orientation="Horizontal"><Button x:Name="CopyClipButton" Content="Copy selected" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,0"/><Button x:Name="ClearClipButton" Content="Clear history"/></StackPanel>
+                <TextBlock x:Name="ClipboardStatus" Text="History stays in memory while the app is open" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="2,12,0,0"/>
+              </StackPanel>
+              <StackPanel x:Name="ConvertPage" Visibility="Collapsed">
+                <TextBlock Text="Images" FontSize="30" FontWeight="Normal" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Text="Convert between PNG, JPG, BMP and GIF" FontSize="14" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,4,0,20"/>
+                <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1" CornerRadius="16" Padding="20" MaxWidth="680" HorizontalAlignment="Left">
+                  <StackPanel>
+                    <TextBlock Text="Source image" FontSize="13" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8"/>
+                    <Grid Margin="0,0,0,16"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBox x:Name="SourcePath" Grid.Column="0" IsReadOnly="True" ToolTip="Selected image"/><Button x:Name="BrowseButton" Grid.Column="1" Content="Browse" Margin="8,0,0,0"/></Grid>
+                    <TextBlock Text="Output format" FontSize="13" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8"/>
+                    <ComboBox x:Name="FormatCombo" SelectedIndex="0" Margin="0,0,0,16"><ComboBoxItem Content="PNG"/><ComboBoxItem Content="JPG"/><ComboBoxItem Content="BMP"/><ComboBoxItem Content="GIF"/></ComboBox>
+                    <Button x:Name="ConvertButton" Content="Convert image" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Left" Padding="16,10"/>
+                    <TextBlock Text="Animated GIFs are saved from their first frame" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                  </StackPanel>
+                </Border>
+                <TextBlock x:Name="ConvertStatus" Text="" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="2,12,0,0"/>
+              </StackPanel>
+              <StackPanel x:Name="SettingsPage" Visibility="Collapsed">
+                <TextBlock Text="Settings" FontSize="30" FontWeight="Normal" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Text="Window, widget, shortcuts and theme" FontSize="14" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,4,0,20"/>
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                  <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                    <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1" CornerRadius="16" Padding="20" Margin="0,0,0,16">
+                      <StackPanel><TextBlock Text="Window" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12"/><Button x:Name="TopmostButton" Content="Always on top: On" HorizontalContentAlignment="Left"/><TextBlock Text="Keep Nova Desk above other windows" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="2,8,0,0"/><CheckBox x:Name="AutoStartToggle" Content="Auto-start Nova Desk when I sign in" Margin="0,12,0,4"/><TextBlock x:Name="AutoStartStatus" Text="Opens automatically after you sign in to Windows" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="2,0,0,0"/></StackPanel>
+                    </Border>
+                    <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1" CornerRadius="16" Padding="20" Margin="0,0,0,16">
+                      <StackPanel><TextBlock Text="Desktop widget" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,8"/><CheckBox x:Name="WidgetClockToggle" Content="Show clock"/><CheckBox x:Name="WidgetDateToggle" Content="Show date"/><CheckBox x:Name="WidgetLinksToggle" Content="Show quick launch buttons"/></StackPanel>
+                    </Border>
+                    <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1" CornerRadius="16" Padding="20">
+                      <StackPanel><TextBlock Text="Theme" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12"/><UniformGrid Columns="3"><Button x:Name="AuroraTheme" Content="Aurora" Margin="2"/><Button x:Name="MoonTheme" Content="Moonlight" Margin="2"/><Button x:Name="EmberTheme" Content="Ember" Margin="2"/></UniformGrid><Button x:Name="CustomTheme" Content="Choose accent color" HorizontalContentAlignment="Left" Margin="2,8,2,0"/><StackPanel Orientation="Horizontal" Margin="4,12,0,0"><Ellipse x:Name="AccentSwatch" Width="18" Height="18" Fill="{DynamicResource AccentBrush}"/><TextBlock Text="Current accent" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></StackPanel>
+                    </Border>
+                    <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1" CornerRadius="16" Padding="20" Margin="0,16,0,0">
+                      <StackPanel><TextBlock Text="Jarvis" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,8"/><TextBlock Text="Nova Desk checks common Documents, Desktop and OneDrive folders on this PC" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/><Button x:Name="JarvisPathButton" Content="Choose Jarvis file" HorizontalContentAlignment="Left"/><TextBlock x:Name="JarvisPathStatus" Text="Choose the Jarvis launcher for this PC" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="2,10,0,0"/></StackPanel>
+                    </Border>
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                    <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1" CornerRadius="16" Padding="20">
+                      <StackPanel><TextBlock Text="Keyboard shortcuts" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,4"/><TextBlock Text="Click a field and press a combination" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,16"/>
+                        <TextBlock Text="Show or hide Nova Desk" FontSize="13" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6"/><TextBox x:Name="MainHotkeyBox" IsReadOnly="True" Margin="0,0,0,12" ToolTip="Press a key combination"/>
+                        <TextBlock Text="Open Apps" FontSize="13" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6"/><TextBox x:Name="LaunchHotkeyBox" IsReadOnly="True" Margin="0,0,0,12" ToolTip="Press a key combination"/>
+                        <TextBlock Text="Open Clipboard" FontSize="13" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6"/><TextBox x:Name="ClipboardHotkeyBox" IsReadOnly="True" ToolTip="Press a key combination"/>
+                        <TextBlock x:Name="HotkeyStatus" Text="" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                      </StackPanel>
+                    </Border>
+                    <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1" CornerRadius="16" Padding="20" Margin="0,16,0,0">
+                      <StackPanel><TextBlock Text="Layout" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,8"/><CheckBox x:Name="LayoutEditToggle" Content="Move items around" Margin="0,0,0,8"/><TextBlock x:Name="LayoutStatus" Text="Nova Desk keeps its original layout until you move something" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="2,0,0,12"/><Button x:Name="ResetLayoutButton" Content="Restore original layout" HorizontalContentAlignment="Left"/></StackPanel>
+                    </Border>
+                    <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1" CornerRadius="16" Padding="20" Margin="0,16,0,0">
+                      <StackPanel><TextBlock Text="Updates" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,8"/><TextBlock x:Name="UpdateVersionText" Text="Nova Desk 1.0.0" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" Margin="2,0,0,12"/><Button x:Name="UpdateButton" Content="Check for updates" HorizontalContentAlignment="Left"/><TextBlock x:Name="UpdateStatus" Text="Check GitHub for a newer version" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="2,10,0,0"/></StackPanel>
+                    </Border>
+                    <TextBlock Text="Theme and shortcut choices are saved on this device" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="2,12,0,0"/>
+                  </StackPanel>
+                </Grid>
+              </StackPanel>
+              <StackPanel x:Name="CommandsPage" Visibility="Collapsed">
+                <TextBlock Text="Commands" FontSize="30" FontWeight="Normal" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Text="Run a desktop setup command" FontSize="14" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,4,0,20"/>
+                <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1" CornerRadius="16" Padding="20" MaxWidth="680" HorizontalAlignment="Left">
+                  <StackPanel>
+                    <TextBlock Text="Spicetify" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <TextBlock Text="Install Spicetify and its Marketplace in PowerShell" FontSize="13" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,8,0,12"/>
+                    <Button x:Name="SpicetifyButton" Content="Spicetify" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Left" Padding="16,10" ToolTip="Open PowerShell and install Spicetify"/>
+                    <TextBlock x:Name="CommandStatus" Text="" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                  </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1" CornerRadius="16" Padding="20" MaxWidth="680" HorizontalAlignment="Left" Margin="0,16,0,0">
+                  <StackPanel>
+                    <TextBlock Text="Junk files remover" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <TextBlock Text="Move the contents of %TEMP% and Windows Temp to the Recycle Bin" FontSize="13" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,8,0,12"/>
+                    <Button x:Name="CleanFilesButton" Content="Clean junk files" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Left" Padding="16,10" ToolTip="Move items inside both temp folders to the Recycle Bin; leave the folders in place"/>
+                    <TextBlock x:Name="CleanFilesStatus" Text="" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Grid>
+          </ScrollViewer>
+        </Grid>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>
